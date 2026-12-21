@@ -1,0 +1,33 @@
+# FDE Copilot — Domain Deep-Dive Index
+
+Version: v1 (industry-agnostic). Nine locked core domains; lifecycle Discovery → Prototype → Validate → Ship → Iterate runs across all of them. Each domain README contains purpose, outcomes, a detailed task breakdown (inputs, outputs, copilot support, human-owned decisions), lifecycle workflow, artifacts, copilot skills to build, anti-patterns, and success metrics/evals. Each domain ships three fill-in templates.
+
+| # | Domain | Focus | Templates |
+|---|---|---|---|
+| 1 | [Customer & Problem Discovery](../domains/01-customer-discovery/README.md) | Understand the real workflow, users, decision-makers, constraints, data, and success metric before building anything. | [Problem Brief](../domains/01-customer-discovery/templates/problem-brief.md), [Stakeholder Map](../domains/01-customer-discovery/templates/stakeholder-map.md), [Outcome Contract](../domains/01-customer-discovery/templates/outcome-contract.md) |
+| 2 | [Solution Architecture & Technical Judgment](../domains/02-solution-architecture/README.md) | Decide how the system is structured inside the customer's reality: boundaries, integrations, model/platform choices, and cost/latency/security trade-offs that remain defensible under review. | [Architecture Decision Record (ADR)](../domains/02-solution-architecture/templates/architecture-decision-record.md), [Target Architecture](../domains/02-solution-architecture/templates/target-architecture.md), [Trade-off Matrix](../domains/02-solution-architecture/templates/tradeoff-matrix.md) |
+| 3 | [Software & Full-Stack Engineering](../domains/03-software-engineering/README.md) | Build production-grade software in the customer's stack: APIs, front/back ends, data modeling, auth, tests, and code the customer's team can own after handover. | [Technical Design Doc](../domains/03-software-engineering/templates/technical-design-doc.md), [API Contract](../domains/03-software-engineering/templates/api-contract.md), [Code Review Checklist](../domains/03-software-engineering/templates/code-review-checklist.md) |
+| 4 | [AI & Agentic Systems Engineering](../domains/04-ai-agentic-systems/README.md) | Design AI behavior: LLM integration, context/prompt engineering, RAG, tool use, MCP servers, sub-agents and skills, memory, and human-in-the-loop controls — with explicit failure boundaries. | [Agent Design Spec](../domains/04-ai-agentic-systems/templates/agent-design-spec.md), [RAG Design](../domains/04-ai-agentic-systems/templates/rag-design.md), [Prompt Specification](../domains/04-ai-agentic-systems/templates/prompt-spec.md) |
+| 5 | [Data & Enterprise Integration](../domains/05-data-enterprise-integration/README.md) | Connect the solution to the customer's actual systems and data — CRM/ERP/warehouse, identity/SSO, legacy databases — respecting permissions, residency, and security review. | [Integration Specification](../domains/05-data-enterprise-integration/templates/integration-spec.md), [Data Contract](../domains/05-data-enterprise-integration/templates/data-contract.md), [Security Review Pack](../domains/05-data-enterprise-integration/templates/security-review-pack.md) |
+| 6 | [Evaluation, Safety & Governance](../domains/06-evaluation-safety-governance/README.md) | Prove the system works safely on real data: golden datasets, eval harnesses, red-teaming, launch thresholds, and governance that survives customer scrutiny. | [Evaluation Plan](../domains/06-evaluation-safety-governance/templates/eval-plan.md), [Golden Dataset Specification](../domains/06-evaluation-safety-governance/templates/golden-dataset-spec.md), [Red-Team Report](../domains/06-evaluation-safety-governance/templates/red-team-report.md) |
+| 7 | [Production Deployment & Operations](../domains/07-deployment-operations/README.md) | Get the system live in the customer's environment and keep it reliable: environments, CI/CD, rollout/rollback, observability, incident response, and handover. | [Release Checklist](../domains/07-deployment-operations/templates/release-checklist.md), [Runbook](../domains/07-deployment-operations/templates/runbook.md), [Handover Pack](../domains/07-deployment-operations/templates/handover-pack.md) |
+| 8 | [Delivery, Adoption & Stakeholder Leadership](../domains/08-delivery-adoption-leadership/README.md) | Own the outcome with people: delivery leadership, executive communication, demos, training, and adoption — the difference between a shipped system and a used one. | [Delivery Plan](../domains/08-delivery-adoption-leadership/templates/delivery-plan.md), [Status Update / One-Pager](../domains/08-delivery-adoption-leadership/templates/status-update.md), [Adoption Plan](../domains/08-delivery-adoption-leadership/templates/adoption-plan.md) |
+| 9 | [Product Feedback & Knowledge Reuse](../domains/09-product-feedback-knowledge-reuse/README.md) | Turn one engagement into reusable advantage: codify patterns into playbooks, tools, and building blocks; feed product/model roadmap with field evidence. | [Pattern Capture](../domains/09-product-feedback-knowledge-reuse/templates/pattern-capture.md), [Product Feedback Memo](../domains/09-product-feedback-knowledge-reuse/templates/product-feedback-memo.md), [Case Study](../domains/09-product-feedback-knowledge-reuse/templates/case-study.md) |
+
+## Suggested build order
+
+Prototype/Validate leverage first — that is where FDE time pressure is highest and AI assistance compresses the most work:
+
+1. **04 AI & Agentic Systems + 06 Evaluation/Safety/Governance** — agent/RAG scaffolding paired with golden sets and eval gates; nothing ships without proof.
+2. **05 Data & Enterprise Integration + 03 Software Engineering** — connector/API scaffolding and legacy-code comprehension to cross the integration wall fast.
+3. **01 Customer Discovery** — problem brief, stakeholder map, outcome contract; cheap templates, high downstream leverage.
+4. **02 Solution Architecture** — ADR/trade-off discipline once prototypes need to become defensible designs.
+5. **07 Deployment & Operations** — release/runbook/handover patterns for production credibility.
+6. **08 Delivery/Adoption/Leadership** — demo, status, and adoption assets that convert shipped systems into used systems.
+7. **09 Product Feedback & Knowledge Reuse** — extract patterns from every engagement so each build makes the next faster.
+
+## How to use this tree
+- Start an engagement from Domain 1 templates; do not skip the outcome contract.
+- At each phase gate, check the relevant domain README anti-patterns and metrics.
+- Templates are fill-in Markdown: replace bracketed prompts, complete the checklist, collect sign-off.
+- Industry vertical packs are post-v1 and plug into these domains without changing the core.
